@@ -43,7 +43,7 @@ export function Login() {
         <button className="btn w-full" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>
       <p className="mt-5 text-sm text-slate-600">New customer? <Link className="font-semibold text-brand" to="/register">Create an account</Link></p>
-      {USE_MOCK && <div className="mt-6 rounded-xl bg-slate-100 p-3 text-xs text-slate-600">Demo mode – log in with <b>customer@demo.com</b>, <b>staff@demo.com</b> or <b>admin@demo.com</b> (any password).</div>}
+      {USE_MOCK && <div className="mt-6 rounded-xl bg-slate-100 p-3 text-xs text-slate-600">Demo mode – log in with <b>customer@demo.com</b> or <b>admin@demo.com</b> (any password).</div>}
     </Shell>
   )
 }
@@ -63,10 +63,10 @@ export function Register() {
   }
   return (
     <Shell title="Create your account" sub="Register to raise and track complaints.">
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} autoComplete="off" className="space-y-4">
         <div><label className="label" htmlFor="n">Full name</label><input id="n" required className="input" value={f.fullName} onChange={set('fullName')} /></div>
-        <div><label className="label" htmlFor="e">Email</label><input id="e" type="email" required className="input" value={f.email} onChange={set('email')} /></div>
-        <div><label className="label" htmlFor="p">Phone</label><input id="p" required pattern="[0-9+ ]{10,15}" title="10–15 digits" className="input" value={f.phone} onChange={set('phone')} /></div>
+        <div><label className="label" htmlFor="e">Email</label><input id="e" type="email" required autoComplete="off" className="input" value={f.email} onChange={set('email')} /></div>
+        <div><label className="label" htmlFor="p">Phone</label><input id="p" required pattern="[0-9+ ]{10,15}" title="10–15 digits" autoComplete="off" className="input" value={f.phone} onChange={set('phone')} /></div>
         <div><label className="label" htmlFor="pw">Password</label><input id="pw" type="password" required className="input" value={f.password} onChange={set('password')} /></div>
         {err && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{err}</p>}
         <button className="btn w-full" disabled={busy}>{busy ? 'Creating…' : 'Register'}</button>

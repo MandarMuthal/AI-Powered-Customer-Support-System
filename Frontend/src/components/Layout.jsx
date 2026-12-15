@@ -4,8 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { Avatar } from './ui'
 
 const NAV = {
-  CUSTOMER: [['/dashboard', 'Dashboard', LayoutDashboard], ['/submit', 'Raise Complaint', FilePlus2], ['/complaints', 'My Complaints', ListChecks], ['/chat', 'Chatbot', MessageCircle]],
-  STAFF: [['/worklist', 'My Worklist', Inbox]],
+  CUSTOMER: [['/dashboard', 'Dashboard', LayoutDashboard], ['/submit', 'Raise Complaint', FilePlus2], ['/complaints', 'My Complaints', ListChecks]],
   ADMIN: [['/admin', 'Dashboard', LayoutDashboard], ['/worklist', 'All Complaints', Inbox], ['/analytics', 'Analytics', BarChart3]],
 }
 

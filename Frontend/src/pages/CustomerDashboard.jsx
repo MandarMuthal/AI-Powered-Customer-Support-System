@@ -13,7 +13,7 @@ export default function CustomerDashboard() {
   return (
     <>
       <Hero title={`Hello, ${user.name.split(' ')[0]} 👋`} sub="Track your complaints, raise a new one, or ask our assistant. We keep you updated at every step.">
-        <Link to="/submit" className="btn !from-accent !to-orange-500 !shadow-orange-500/40"><FilePlus2 size={16} />Raise complaint</Link><Link to="/chat" className="btn-ghost"><MessageCircle size={16} />Ask chatbot</Link>
+        <Link to="/submit" className="btn !from-accent !to-orange-500 !shadow-orange-500/40"><FilePlus2 size={16} />Raise complaint</Link>
       </Hero>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Open" value={n('SUBMITTED', 'ASSIGNED', 'ESCALATED')} icon={Inbox} tone="from-slate-500 to-slate-700" />

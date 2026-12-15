@@ -3,7 +3,6 @@ const wait = (v, ms = 400) => new Promise(r => setTimeout(() => r(structuredClon
 const now = Date.now(), h = 3600e3
 export const users = {
   'customer@demo.com': { name: 'Piyush Butle', role: 'CUSTOMER' },
-  'staff@demo.com': { name: 'Anant Pathak', role: 'STAFF' },
   'admin@demo.com': { name: 'Mandar', role: 'ADMIN' },
 }
 let complaints = [

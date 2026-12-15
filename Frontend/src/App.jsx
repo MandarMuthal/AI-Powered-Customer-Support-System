@@ -6,7 +6,6 @@ import CustomerDashboard from './pages/CustomerDashboard'
 import SubmitComplaint from './pages/SubmitComplaint'
 import MyComplaints from './pages/MyComplaints'
 import ComplaintDetail from './pages/ComplaintDetail'
-import Chatbot from './pages/Chatbot'
 import Worklist from './pages/Worklist'
 import AdminDashboard from './pages/AdminDashboard'
 import Analytics from './pages/Analytics'
@@ -29,12 +28,11 @@ export default function App() {
         <Route path="/dashboard" element={<CustomerDashboard />} />
         <Route path="/submit" element={<SubmitComplaint />} />
         <Route path="/complaints" element={<MyComplaints />} />
-        <Route path="/chat" element={<Chatbot />} />
       </Route>
-      <Route element={<Guard roles={['CUSTOMER', 'STAFF', 'ADMIN']} />}>
+      <Route element={<Guard roles={['CUSTOMER','ADMIN']} />}>
         <Route path="/complaints/:id" element={<ComplaintDetail />} />
       </Route>
-      <Route element={<Guard roles={['STAFF', 'ADMIN']} />}><Route path="/worklist" element={<Worklist />} /></Route>
+      <Route element={<Guard roles={['ADMIN']} />}><Route path="/worklist" element={<Worklist />} /></Route>
       <Route element={<Guard roles={['ADMIN']} />}>
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/analytics" element={<Analytics />} />

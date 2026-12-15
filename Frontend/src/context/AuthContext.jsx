@@ -14,4 +14,4 @@ export function AuthProvider({ children }) {
   const logout = () => { sessionStorage.clear(); setUser(null) }
   return <Ctx.Provider value={{ user, login, logout }}>{children}</Ctx.Provider>
 }
-export const homeFor = role => (role === 'CUSTOMER' ? '/dashboard' : role === 'STAFF' ? '/worklist' : '/admin')
+export const homeFor = role => (role === 'CUSTOMER' ? '/dashboard' : '/admin')
