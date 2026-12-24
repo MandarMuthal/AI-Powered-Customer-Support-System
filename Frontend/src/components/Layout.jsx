@@ -1,11 +1,12 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, FilePlus2, ListChecks, MessageCircle, BarChart3, LogOut, Headset, Inbox } from 'lucide-react'
+import { LayoutDashboard, FilePlus2, ListChecks, MessageCircle, BarChart3, LogOut, Headset, Inbox, Settings } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { Avatar } from './ui'
 
+
 const NAV = {
   CUSTOMER: [['/dashboard', 'Dashboard', LayoutDashboard], ['/submit', 'Raise Complaint', FilePlus2], ['/complaints', 'My Complaints', ListChecks]],
-  ADMIN: [['/admin', 'Dashboard', LayoutDashboard], ['/worklist', 'All Complaints', Inbox], ['/analytics', 'Analytics', BarChart3]],
+  ADMIN: [['/admin', 'Dashboard', LayoutDashboard], ['/worklist', 'All Complaints', Inbox], ['/analytics', 'Analytics', BarChart3],['/settings', 'Settings', Settings]],
 }
 
 export default function Layout() {

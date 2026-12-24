@@ -1,5 +1,7 @@
 package com.cdac.helpdesk.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -16,4 +18,18 @@ public final class Dtos {
     public record ReasonRequest(String reason) {}
     public record NoteRequest(String note) {}
     public record ChatRequest(@NotBlank @Size(max = 500) String message) {}
+    public record CategoryRequest(
+        @NotBlank @Size(min = 2, max = 60, message = "Category name must be 2-60 characters") String name,
+        @NotBlank @Size(min = 2, max = 60, message = "Department must be 2-60 characters") String department,
+        boolean active) {}
+    public record FaqRequest(
+        @NotBlank @Size(max = 200, message = "Question is too long") String question,
+        @NotBlank @Size(max = 200, message = "Keywords are too long") String keywords,
+        @NotBlank @Size(min = 5, max = 500, message = "Answer must be 5-500 characters") String answer,
+        boolean active) {}
+    public record SlaRequest(
+        @Min(value = 1, message = "Hours must be between 1 and 720") @Max(value = 720, message = "Hours must be between 1 and 720") int critical,
+        @Min(value = 1, message = "Hours must be between 1 and 720") @Max(value = 720, message = "Hours must be between 1 and 720") int high,
+        @Min(value = 1, message = "Hours must be between 1 and 720") @Max(value = 720, message = "Hours must be between 1 and 720") int medium,
+        @Min(value = 1, message = "Hours must be between 1 and 720") @Max(value = 720, message = "Hours must be between 1 and 720") int low) {}
 }

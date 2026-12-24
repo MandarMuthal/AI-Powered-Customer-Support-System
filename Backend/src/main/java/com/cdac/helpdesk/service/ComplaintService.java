@@ -25,12 +25,7 @@ public class ComplaintService {
     private final CounterService counters;
     private final AiAnalysisService analysis;
     private final AiService ai;
-
-    /** Resolution targets: Critical 8h, High 24h, Medium 48h, Low 72h. */
-    public static long slaMillis(Priority p) {
-        long hours = switch (p) { case CRITICAL -> 8; case HIGH -> 24; case MEDIUM -> 48; case LOW -> 72; };
-        return hours * 3_600_000L;
-    }
+    private final SettingsService settings;
 
     // ---------------- customer ----------------
     public Complaint submit(String email, Dtos.ComplaintRequest r) {
@@ -45,7 +40,7 @@ public class ComplaintService {
             .subject(r.subject().trim()).description(r.description().trim()).referenceNo(r.referenceNo())
             .status(Status.SUBMITTED).priority(Priority.MEDIUM).category("Unclassified").department("General Support")
             .sentiment("NEUTRAL").confidence(0).summary("AI analysis in progress...")
-            .createdAt(now).slaDueAt(now + slaMillis(Priority.MEDIUM)).build();
+            .createdAt(now).slaDueAt(now + settings.slaMillis(Priority.MEDIUM)).build();
         c.getTimeline().add(new TimelineEntry(Status.SUBMITTED, now, "Complaint received"));
         c = repo.save(c);
         analysis.analyze(c.getId()); // runs in the background
@@ -97,7 +92,7 @@ public class ComplaintService {
         claim(c, adminEmail);
         c.setPriority(p);
         c.setPriorityOverridden(true);
-        c.setSlaDueAt(c.getCreatedAt() + slaMillis(p));
+        c.setSlaDueAt(c.getCreatedAt() + settings.slaMillis(p));
         note(c, c.getStatus(), "Priority changed to " + p + ": " + reason.trim());
         return repo.save(c);
     }
