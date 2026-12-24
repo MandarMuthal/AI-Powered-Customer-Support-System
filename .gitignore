@@ -7,6 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Backend secrets/config
+Backend/src/main/resources/application.properties
+Backend/src/main/resources/application-*.properties
+
+# Frontend env files
+Frontend/.env
+Frontend/.env.*
+!Frontend/.env.example
+
 node_modules
 dist
 dist-ssr
@@ -22,3 +31,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+/.metadata/
