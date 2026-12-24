@@ -8,6 +8,7 @@ import MyComplaints from './pages/MyComplaints'
 import ComplaintDetail from './pages/ComplaintDetail'
 import Worklist from './pages/Worklist'
 import AdminDashboard from './pages/AdminDashboard'
+import Settings from './pages/Settings'
 import Analytics from './pages/Analytics'
 
 // Role guard (server still enforces roles – SRS NFR-16)
@@ -36,6 +37,7 @@ export default function App() {
       <Route element={<Guard roles={['ADMIN']} />}>
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

@@ -12,15 +12,16 @@ import org.springframework.stereotype.Service;
 public class AiAnalysisService {
     private final ComplaintRepository repo;
     private final AiService ai;
+    private final SettingsService settings;
 
     @Async
     public void analyze(String complaintId) {
         Complaint c = repo.findById(complaintId).orElse(null);
         if (c == null) return;
         try {
-            AiService.Analysis a = ai.analyze(c.getSubject(), c.getDescription());
+            AiService.Analysis a = ai.analyze(c.getSubject(), c.getDescription(), settings.activeCategoryNames());
             c.setCategory(a.category());
-            c.setDepartment(AiService.departmentFor(a.category()));
+            c.setDepartment(settings.departmentFor(a.category()));
             c.setSentiment(a.sentiment());
             c.setConfidence(a.confidence());
             c.setSummary(a.summary());
@@ -28,7 +29,7 @@ public class AiAnalysisService {
             c.setAiReview(a.failed() || a.confidence() < 0.6);
             if (!c.isPriorityOverridden()) {
                 c.setPriority(a.priority());
-                c.setSlaDueAt(c.getCreatedAt() + ComplaintService.slaMillis(a.priority()));
+                c.setSlaDueAt(c.getCreatedAt() + settings.slaMillis(a.priority()));
             }
         } catch (Exception e) {
             c.setSummary("AI analysis unavailable");

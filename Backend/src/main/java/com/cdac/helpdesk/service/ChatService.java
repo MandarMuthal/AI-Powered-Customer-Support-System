@@ -1,5 +1,6 @@
 package com.cdac.helpdesk.service;
 
+import com.cdac.helpdesk.entity.Faq;
 import com.cdac.helpdesk.repository.ComplaintRepository;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -12,6 +13,7 @@ public class ChatService {
     private static final Pattern TICKET = Pattern.compile("TKT-\\d{4}-\\d{6}", Pattern.CASE_INSENSITIVE);
     private final ComplaintRepository repo;
     private final AiService ai;
+    private final SettingsService settings;
 
     public String answer(String email, String message) {
         Matcher m = TICKET.matcher(message);
@@ -23,12 +25,11 @@ public class ChatService {
                 .orElse("I could not find that ticket on your account.");
         }
         String q = message.toLowerCase();
-        if (q.contains("submit") || q.contains("raise") || q.contains("file"))
-            return "Go to \"Raise Complaint\", enter a subject and description, and you will get a Ticket ID right away.";
-        if (q.contains("track") || q.contains("status"))
-            return "Open \"My Complaints\" and select a ticket, or send me your Ticket ID (for example TKT-2026-000123).";
-        if (q.contains("how long") || q.contains("time") || q.contains("sla"))
-            return "Typical resolution targets: Critical 8h, High 24h, Medium 48h, Low 72h.";
+        for (Faq f : settings.activeFaqs()) {
+            for (String k : f.getKeywords().split(",")) {
+                if (!k.isBlank() && q.contains(k.trim().toLowerCase())) return f.getAnswer();
+            }
+        }
         String aiAnswer = ai.chat(message);
         return aiAnswer != null ? aiAnswer
             : "I can only help with complaint-related questions. Would you like to raise a complaint?";

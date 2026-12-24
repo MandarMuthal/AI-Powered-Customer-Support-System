@@ -34,6 +34,14 @@ export const api = {
   aiSuggestion: id => USE_MOCK ? mock.aiSuggestion(id) : http.post(`/complaints/${id}/ai-suggestion`).then(d),
   chat: message => USE_MOCK ? mock.chat(message) : http.post('/chat/messages', { message }).then(d),
   adminDashboard: () => USE_MOCK ? mock.adminDashboard() : http.get('/admin/dashboard').then(d),
+  settings: {
+    list: kind => http.get(`/admin/settings/${kind}`).then(d),
+    create: (kind, p) => http.post(`/admin/settings/${kind}`, p).then(d),
+    update: (kind, id, p) => http.put(`/admin/settings/${kind}/${id}`, p).then(d),
+    remove: (kind, id) => http.delete(`/admin/settings/${kind}/${id}`),
+    sla: () => http.get('/admin/settings/sla').then(d),
+    saveSla: p => http.put('/admin/settings/sla', p).then(d),
+  },
   analytics: () => USE_MOCK ? mock.analytics() : http.get('/admin/analytics/summary').then(d),
 }
 export const errMsg = e => e?.response?.data?.message || 'Something went wrong. Please try again.'
